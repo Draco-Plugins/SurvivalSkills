@@ -39,6 +39,7 @@ public class GrimWither extends TrialBoss {
 
 	// Head offset for scaled wither (1.5x)
 	private static final double HEAD_OFFSET_Y = 3.75;
+	private static final float DRAGON_BREATH_PARTICLE_DATA = 1.0F;
 
 	// Delayed teleport
 	private static final int TELEPORT_DELAY_TICKS = 60;
@@ -228,11 +229,12 @@ public class GrimWither extends TrialBoss {
 		sphere.setRadius(SPHERE_INITIAL_RADIUS);
 		sphere.setDuration(SPHERE_DURATION_TICKS);
 		sphere.setColor(Color.fromRGB(128, 0, 128));
-		sphere.setParticle(Particle.DRAGON_BREATH);
+		sphere.setParticle(Particle.DRAGON_BREATH, DRAGON_BREATH_PARTICLE_DATA);
 		sphere.setMetadata("gravity_sphere", new FixedMetadataValue(SurvivalSkills.getInstance(), true));
 
 		wither.getWorld().playSound(headLoc, Sound.BLOCK_END_PORTAL_SPAWN, 1.0f, 1.5f);
-		wither.getWorld().spawnParticle(Particle.DRAGON_BREATH, headLoc, 20, 0.3, 0.3, 0.3, 0.05);
+		wither.getWorld().spawnParticle(Particle.DRAGON_BREATH, headLoc, 20, 0.3, 0.3, 0.3, 0.05,
+				DRAGON_BREATH_PARTICLE_DATA);
 		wither.getWorld().spawnParticle(Particle.REVERSE_PORTAL, headLoc, 10, 0.2, 0.2, 0.2, 0.1);
 
 		Vector direction = headLoc.getDirection().multiply(LAUNCH_SPEED).setY(LAUNCH_Y_OFFSET);
@@ -451,7 +453,7 @@ public class GrimWither extends TrialBoss {
 				sphere.getWorld().spawnParticle(
 						Particle.DRAGON_BREATH,
 						sphere.getLocation(),
-						15, 0.6, 0.6, 0.6, 0.05);
+						15, 0.6, 0.6, 0.6, 0.05, DRAGON_BREATH_PARTICLE_DATA);
 
 				if (ticksLived % 4 == 0) {
 					sphere.setRadius(sphere.getRadius() + 0.15f);
@@ -503,7 +505,8 @@ public class GrimWither extends TrialBoss {
 			World world = explosionLoc.getWorld();
 			if (world == null) return;
 
-			world.spawnParticle(Particle.DRAGON_BREATH, explosionLoc, 80, 2.0, 2.0, 2.0, 0.2);
+			world.spawnParticle(Particle.DRAGON_BREATH, explosionLoc, 80, 2.0, 2.0, 2.0, 0.2,
+					DRAGON_BREATH_PARTICLE_DATA);
 			world.spawnParticle(Particle.REVERSE_PORTAL, explosionLoc, 40, 1.5, 1.5, 1.5, 0.5);
 			world.playSound(explosionLoc, Sound.ENTITY_GENERIC_EXPLODE, 1.5f, 0.7f);
 

@@ -8,6 +8,8 @@ import sir_draco.survivalskills.trophy.TrophyEffects;
 
 public class OceanTrophyBehavior implements TrophyEffectBehavior {
 
+    private static final float BUBBLE_COLUMN_PARTICLE_DATA = 1.0F;
+
     @Override
     public int tick(TrophyEffects effects, int cycle, World world, Location loc) {
         if (cycle % 3 == 0) {
@@ -43,7 +45,7 @@ public class OceanTrophyBehavior implements TrophyEffectBehavior {
             double yOff = Math.random() * 3.0;
             double zOff = Math.random();
             Location newLoc = loc.clone().add(xOff, yOff, zOff);
-            world.spawnParticle(Particle.BUBBLE_COLUMN_UP, newLoc, 1);
+            world.spawnParticle(Particle.BUBBLE_COLUMN_UP, newLoc, 1, BUBBLE_COLUMN_PARTICLE_DATA);
         }
     }
 }
