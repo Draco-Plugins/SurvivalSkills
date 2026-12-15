@@ -5,7 +5,6 @@
     "yaml.schemas": {
         "https://www.schemastore.org/bukkit-plugin.json": "file:///c%3A/Users/dylan/Desktop/Coding/VSCode/SurvivalSkills/src/main/resources/plugin.yml"
     },
-    "rust-analyzer.workspace.discoverConfig": null,
     "workbench.colorCustomizations": {
         "activityBar.activeBackground": "#3399ff",
         "activityBar.background": "#3399ff",
@@ -30,7 +29,10 @@
         "activityBarTop.inactiveForeground": "#15202b99",
         "commandCenter.foreground": "#e7e7e7",
         "statusBar.debuggingBackground": "#007fff",
-        "statusBar.debuggingForeground": "#e7e7e7"
+        "statusBar.debuggingForeground": "#e7e7e7",
+        "activityBar.activeBorder": "#15202b",
+        "activityBarTop.activeBorder": "#15202b",
+        "statusBar.inactiveBackground": "#007fff"
     },
     "peacock.color": "#007fff"
 }
